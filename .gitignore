@@ -1,0 +1,7 @@
+node_modules/
+launch-hidden.vbs
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+Thumbs.db

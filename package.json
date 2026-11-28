@@ -1,0 +1,24 @@
+{
+  "name": "on-air-screen-time",
+  "version": "1.0.0",
+  "description": "Lightweight Windows 11 screen time tracker styled as a daily TV program guide.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "tray": "node src/index.js --minimized",
+    "test": "node src/test-smoke.js"
+  },
+  "keywords": [
+    "screen-time",
+    "windows",
+    "sqlite",
+    "productivity",
+    "tray"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "koffi": "^3.3.8"
+  }
+}
