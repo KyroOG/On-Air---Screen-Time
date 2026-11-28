@@ -1,4 +1,5 @@
 node_modules/
+dist/
 launch-hidden.vbs
 *.db
 *.db-wal
