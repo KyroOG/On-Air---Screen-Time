@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On Air — Daily Screen Guide</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Masthead -->
+    <header class="masthead stagger" style="--d: 0ms">
+      <div class="masthead-left">
+        <div class="brand">
+          <span class="on-air-dot" id="liveDot" aria-hidden="true"></span>
+          <span class="brand-kicker" id="liveBadge">ON AIR</span>
+          <span class="live-channel" id="liveChannel">Standby</span>
+        </div>
+      </div>
+
+      <nav class="masthead-center" aria-label="Date navigation">
+        <button class="nav-btn" id="prevDayBtn" title="Previous day" aria-label="Previous day">&larr;</button>
+        <button class="date-label" id="todayBtn" title="Jump to today">Today</button>
+        <button class="nav-btn" id="nextDayBtn" title="Next day" aria-label="Next day">&rarr;</button>
+      </nav>
+
+      <div class="masthead-right">
+        <button class="text-btn" id="weekToggleBtn">7-Day Guide</button>
+        <button class="text-btn" id="pauseBtn">Pause</button>
+        <button class="text-btn" id="autostartBtn" title="Start automatically at Windows login">Login: Off</button>
+        <button class="text-btn" id="themeBtn" title="Cycle theme">Auto</button>
+      </div>
+    </header>
+
+    <!-- 7-Day Guide (collapsible band) -->
+    <section class="week-panel hidden" id="weekPanel" aria-label="7-Day Guide">
+      <div class="section-head">
+        <span class="kicker">SEVEN-DAY BROADCAST</span>
+        <span class="kicker-sub" id="weekTotal"></span>
+      </div>
+      <div class="week-bars" id="weekBars"></div>
+    </section>
+
+    <!-- Hero Cover Story -->
+    <section class="hero stagger" style="--d: 60ms">
+      <div class="hero-total">
+        <span class="kicker">ACTIVE SCREEN TIME</span>
+        <div class="hero-number" id="heroActiveTime">0m</div>
+        <div class="hero-meta" id="heroMeta">
+          <span>Idle <strong>0m</strong></span>
+          <span class="sep">&middot;</span>
+          <span>Audio <strong>0m</strong></span>
+          <span class="sep">&middot;</span>
+          <span>Fullscreen <strong>0m</strong></span>
+        </div>
+      </div>
+
+      <aside class="cover-feature" id="coverFeature">
+        <span class="kicker">COVER FEATURE &middot; #1 CHANNEL</span>
+        <div class="cover-app" id="coverApp">Dead air</div>
+        <div class="cover-detail" id="coverDetail">Nothing logged for this date yet.</div>
+      </aside>
+    </section>
+
+    <!-- 24-Hour Broadcast Strip -->
+    <section class="strip-section stagger" style="--d: 120ms" aria-label="24-hour broadcast schedule">
+      <div class="section-head">
+        <span class="kicker">24-HOUR BROADCAST STRIP</span>
+        <div class="legend">
+          <span class="legend-item"><i class="swatch active"></i>Active</span>
+          <span class="legend-item"><i class="swatch idle"></i>Idle</span>
+        </div>
+      </div>
+      <div class="hour-strip" id="hourStrip"></div>
+      <div class="hour-ticks">
+        <span>00:00</span>
+        <span>06:00</span>
+        <span>12:00</span>
+        <span>18:00</span>
+        <span>23:00</span>
+      </div>
+    </section>
+
+    <!-- Asymmetric Lower Split: Channel Lineup + Program Log -->
+    <main class="split stagger" style="--d: 180ms">
+      <section class="lineup-col">
+        <div class="section-head">
+          <div class="tab-group" role="tablist">
+            <button class="tab-btn active" id="tabApps" role="tab" aria-selected="true">Channels</button>
+            <button class="tab-btn" id="tabSites" role="tab" aria-selected="false">Websites</button>
+          </div>
+          <span class="kicker-sub" id="lineupCount">0 logged</span>
+        </div>
+        <div class="lineup-list" id="lineupList"></div>
+      </section>
+
+      <section class="log-col">
+        <div class="section-head">
+          <span class="kicker">PROGRAM LOG</span>
+          <span class="kicker-sub">Recent airings</span>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
